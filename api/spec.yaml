@@ -1,0 +1,200 @@
+paths:
+  /backup/backup:
+    get:
+      operationId: backup_get__backup
+      responses:
+        "200":
+          description: JSON response
+        "401":
+          description: Authentication or permission denied
+  /backup/job:
+    post:
+      operationId: backup_post__job
+      responses:
+        "200":
+          description: JSON response
+        "401":
+          description: Authentication or permission denied
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+    get:
+      operationId: backup_get__job
+      responses:
+        "200":
+          description: JSON response
+        "401":
+          description: Authentication or permission denied
+  /backup/job/{id}:
+    delete:
+      operationId: backup_delete__job_id
+      responses:
+        "200":
+          description: JSON response
+        "401":
+          description: Authentication or permission denied
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+    get:
+      operationId: backup_get__job_id
+      responses:
+        "200":
+          description: JSON response
+        "401":
+          description: Authentication or permission denied
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+    patch:
+      operationId: backup_patch__job_id
+      responses:
+        "200":
+          description: JSON response
+        "401":
+          description: Authentication or permission denied
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+  /backup/job/{id}/log:
+    get:
+      operationId: backup_get__job_id_log
+      responses:
+        "200":
+          description: JSON response
+        "401":
+          description: Authentication or permission denied
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+  /backup/job/{id}/exec:
+    post:
+      operationId: backup_post__job_id_exec
+      responses:
+        "200":
+          description: JSON response
+        "401":
+          description: Authentication or permission denied
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+  /backup/job/{id}/validate:
+    get:
+      operationId: backup_get__job_id_validate
+      responses:
+        "200":
+          description: JSON response
+        "401":
+          description: Authentication or permission denied
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+  /backup/backups:
+    get:
+      operationId: backup_get__backups
+      responses:
+        "200":
+          description: JSON response
+        "401":
+          description: Authentication or permission denied
+  /backup/backup/{id}/log:
+    get:
+      operationId: backup_get__backup_id_log
+      responses:
+        "200":
+          description: JSON response
+        "401":
+          description: Authentication or permission denied
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+  /backup/backup/{id}:
+    delete:
+      operationId: backup_delete__backup_id
+      responses:
+        "200":
+          description: JSON response
+        "401":
+          description: Authentication or permission denied
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+  /backup/backup/{id}/download:
+    get:
+      operationId: backup_get__backup_id_download
+      responses:
+        "200":
+          description: JSON response
+        "401":
+          description: Authentication or permission denied
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+  /backup/setup:
+    get:
+      operationId: setup_get__setup
+      responses:
+        "200":
+          description: JSON response
+        "401":
+          description: Authentication or permission denied
+    patch:
+      operationId: setup_patch__setup
+      responses:
+        "200":
+          description: JSON response
+        "401":
+          description: Authentication or permission denied
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+components: {}
