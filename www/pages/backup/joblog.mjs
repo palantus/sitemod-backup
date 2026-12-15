@@ -1,6 +1,7 @@
 const elementName = 'backup-job-log-page'
 
 import api from "../../system/api.mjs"
+import "../../components/data-table.mjs"
 import "../../components/action-bar.mjs"
 import "../../components/action-bar-item.mjs"
 import {on, off} from "../../system/events.mjs"
@@ -18,7 +19,7 @@ template.innerHTML = `
     table{border-collapse: collapse;}
     table th{text-align: left;}
     table td:first-child{padding-right: 10px;}
-    table thead th{border-bottom: 1px solid white;}
+
   </style>  
 
   <action-bar>
@@ -26,7 +27,7 @@ template.innerHTML = `
   </action-bar>
 
   <div id="container">
-    <table>
+    <data-table><table>
       <thead>
         <tr>
           <th>Timestamp</td>
@@ -34,7 +35,7 @@ template.innerHTML = `
         </tr>
       </thead>
       <tbody id="log"></tbody>
-    </table>
+    </table></data-table>
   </div>
 `;
 

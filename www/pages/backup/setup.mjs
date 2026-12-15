@@ -1,6 +1,7 @@
 const elementName = 'backup-setup-page'
 
 import api from "../../system/api.mjs"
+import "../../components/data-table.mjs"
 import "../../components/field-edit.mjs"
 import "../../components/field-list.mjs"
 import "../../components/action-bar.mjs"
@@ -43,7 +44,7 @@ template.innerHTML = `
     <br>
 
     <h2>Periodic jobs</h2>
-    <table class="datalist">
+    <data-table><table class="datalist">
       <thead>
         <tr>
           <th>Title</th>
@@ -55,13 +56,13 @@ template.innerHTML = `
         </tr>
       </thead>
       <tbody id="jobs"></tbody>
-    </table>
+    </table></data-table>
     <br>
     <button class="styled" id="new-btn">Add new job</button>
 
     <div id="backups-container">
       <h2>Backups</h2>
-      <table class="datalist">
+      <data-table><table class="datalist">
         <thead>
           <tr>
             <th>Timestamp</th>
@@ -73,7 +74,7 @@ template.innerHTML = `
           </tr>
         </thead>
         <tbody id="backups"></tbody>
-      </table>
+      </table></data-table>
     </div>
   </div>
   
