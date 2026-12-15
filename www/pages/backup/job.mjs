@@ -6,7 +6,7 @@ import "../../components/action-bar-item.mjs"
 import "../../components/field-edit.mjs"
 import "../../components/field-list.mjs"
 import {on, off} from "../../system/events.mjs"
-import {state, goto, stylesheets} from "../../system/core.mjs"
+import {state, goto, stylesheets, setPageTitle} from "../../system/core.mjs"
 import { confirmDialog, alertDialog } from "../../components/dialog.mjs"
 
 
@@ -20,7 +20,6 @@ template.innerHTML = `
     field-list{
       width: 500px;
     }
-    h1{position: relative; margin-bottom: 20px;}
     #user-id-container{
       font-size: 10pt; 
       color: gray; 
@@ -39,8 +38,6 @@ template.innerHTML = `
   </action-bar>
 
   <div id="container">
-    <h1>Backup job</h1>
-
     <field-list labels-pct="30">
       <field-edit type="text" label="Title" id="title"></field-edit>
       <field-edit label="Enabled" type="checkbox" id="enabled"></field-edit>
@@ -100,6 +97,7 @@ class Element extends HTMLElement {
   constructor() {
     super();
 
+    setPageTitle("Backup job")
     this.attachShadow({ mode: 'open' })
         .adoptedStyleSheets = [stylesheets.global];
     this.shadowRoot.appendChild(template.content.cloneNode(true));

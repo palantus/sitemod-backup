@@ -4,7 +4,7 @@ import api from "../../system/api.mjs"
 import "../../components/action-bar.mjs"
 import "../../components/action-bar-item.mjs"
 import {on, off} from "../../system/events.mjs"
-import {state, stylesheets} from "../../system/core.mjs"
+import {state, stylesheets, setPageTitle} from "../../system/core.mjs"
 
 
 const template = document.createElement('template');
@@ -14,7 +14,6 @@ template.innerHTML = `
         padding: 10px;
         position: relative;
     }
-    h1{position: relative; margin-bottom: 20px;}
     .hidden{display:none;}
     table{border-collapse: collapse;}
     table th{text-align: left;}
@@ -27,8 +26,6 @@ template.innerHTML = `
   </action-bar>
 
   <div id="container">
-    <h1>Log for backup</h1>
-
     <table>
       <thead>
         <tr>
@@ -45,6 +42,7 @@ class Element extends HTMLElement {
   constructor() {
     super();
 
+    setPageTitle("Log for backup")
     this.attachShadow({ mode: 'open' })
         .adoptedStyleSheets = [stylesheets.global];
     this.shadowRoot.appendChild(template.content.cloneNode(true));

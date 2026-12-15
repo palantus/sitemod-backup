@@ -7,7 +7,7 @@ import "../../components/action-bar.mjs"
 import "../../components/action-bar-item.mjs"
 import {on, off} from "../../system/events.mjs"
 import { alertDialog, showDialog, confirmDialog } from "../../components/dialog.mjs"
-import {goto, apiURL, stylesheets} from "../../system/core.mjs"
+import {goto, apiURL, stylesheets, setPageTitle} from "../../system/core.mjs"
 
 const template = document.createElement('template');
 template.innerHTML = `
@@ -38,7 +38,6 @@ template.innerHTML = `
 
   <div id="container">
 
-    <h1>Backup</h1>
     <field-list labels-pct="30">
     </field-list>
     <br>
@@ -87,6 +86,7 @@ class Element extends HTMLElement {
   constructor() {
     super();
 
+    setPageTitle("Backup")
     this.attachShadow({ mode: 'open' })
         .adoptedStyleSheets = [stylesheets.global];
     this.shadowRoot.appendChild(template.content.cloneNode(true));
